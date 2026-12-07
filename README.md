@@ -79,9 +79,6 @@ Nominal inputs: 20 A, 3.5 V minimum, 3.8 V maximum, 25 °C; initial SOC 80%, 1 s
 
 See [functional validation report](docs/test-plan.md).
 
-## Background
-
-The public [BMS reference project](https://github.com/sourikchoudhury/Battery-Management-System-Simulink) was consulted for context. This repository contains newly written educational scripts, not a redistribution of its model or results.
 
 ## Next steps
 
