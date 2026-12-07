@@ -17,4 +17,25 @@ Educational simulation only. Thresholds are configurable design assumptions, not
 | T11 | SOC saturation | SOC near 100, charge | SOC = 100; charge disabled |
 | T12 | Voltage consistency | Vmin > Vmax | Both disabled; bit 4 |
 
-Execution status: **not yet run in MATLAB/Simulink**. Expected values are not recorded test results.
+## Execution report — 2026-12-07
+
+Environment: MATLAB Online. The reported test runner output was:
+
+```text
+PASS: 12 BMS unit scenarios.
+```
+
+All T01–T12 assertions passed (12/12). This is a unit-test result for the MATLAB controller, not a claim that all fault cases were executed in Simulink.
+
+### Simulink nominal integration test
+
+| Signal | Expected | Observed | Result |
+|---|---:|---:|---|
+| SOC (%) | 78.6556 (rounded) | 78.6556 | PASS |
+| Charge enable | 1 | 1 | PASS |
+| Discharge enable | 1 | 1 | PASS |
+| Fault code | 0 | 0 | PASS |
+
+Initial SOC: 80%; current: 20 A; min/max cell voltage: 3.5/3.8 V; temperature: 25 °C; stop time: 120 s; sample time: 1 s. The generator produced `automotive_bms_demo.slx`.
+
+A Raspberry Pi toolchain registration warning was reported during model execution; outputs were returned successfully. No physical battery, hardware-in-the-loop, or production safety validation was performed.
