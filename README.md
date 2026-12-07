@@ -64,9 +64,20 @@ The generator requires Simulink and MATLAB Function block support. It creates a 
 
 ## Validation status
 
-- Controller and 12 expected unit-test scenarios implemented.
-- MATLAB demonstration and Simulink model-generation scripts provided.
-- Execution in MATLAB/Simulink is pending. No measured results or physical validation are claimed.
+- **12/12 MATLAB assertion-based unit scenarios passed** in MATLAB Online on 7 December 2026.
+- MATLAB demonstration successfully generated SOC, current, charge/discharge permissions and fault-code plots with synthetic fault inputs.
+- Simulink model generated and executed successfully, with nominal test results below.
+
+| Output | Observed |
+|---|---:|
+| Final SOC (%) | 78.6556 |
+| Charge enable | 1 |
+| Discharge enable | 1 |
+| Fault code | 0 |
+
+Nominal inputs: 20 A, 3.5 V minimum, 3.8 V maximum, 25 °C; initial SOC 80%, 1 s fixed step, stop time 120 s. The final logged output includes the update at t = 120 s. MATLAB reported a Raspberry Pi toolchain registration warning, but simulation returned all four outputs. These are simulation results, not physical validation.
+
+See [functional validation report](docs/test-plan.md).
 
 ## Background
 
@@ -74,4 +85,4 @@ The public [BMS reference project](https://github.com/sourikchoudhury/Battery-Ma
 
 ## Next steps
 
-Execute the tests, capture actual MATLAB/Simulink results, extend the battery model, introduce fault injection and document validation limitations.
+Extend the battery plant model, run fault-injection scenarios directly in Simulink, and investigate robustness and model limitations.
